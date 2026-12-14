@@ -10,8 +10,8 @@
 广告过滤 · 本地密码库 · 用户脚本 · 离线阅读</p>
 
 <p>
-  <a href="https://github.com/bi-box/Median/releases">
-    <img src="https://img.shields.io/badge/Download-APK-2F6FEB?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="下载 Android APK">
+  <a href="https://github.com/xiaquwan1001/Median/releases/tag/v2.9.1">
+    <img src="https://img.shields.io/badge/Download-APK%202.9.1-2F6FEB?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="下载 Android APK 2.9.1">
   </a>
 </p>
 
@@ -31,7 +31,7 @@
  
 </p>
 
-<sub><a href="#近期更新">近期更新</a> &nbsp;·&nbsp; <a href="#设计哲学">设计哲学</a> &nbsp;·&nbsp; <a href="#核心功能">核心功能</a> &nbsp;·&nbsp; <a href="#界面预览">界面预览</a> &nbsp;·&nbsp; <a href="#立即安装">立即安装</a> &nbsp;·&nbsp; <a href="#隐私与安全">隐私与安全</a> &nbsp;·&nbsp; <a href="#常见问题">常见问题</a> &nbsp;·&nbsp; <a href="#开发者">开发者</a></sub>
+<sub><a href="#本-fork-的改动">本 fork 的改动</a> &nbsp;·&nbsp; <a href="#近期更新">近期更新</a> &nbsp;·&nbsp; <a href="#设计哲学">设计哲学</a> &nbsp;·&nbsp; <a href="#核心功能">核心功能</a> &nbsp;·&nbsp; <a href="#界面预览">界面预览</a> &nbsp;·&nbsp; <a href="#立即安装">立即安装</a> &nbsp;·&nbsp; <a href="#隐私与安全">隐私与安全</a> &nbsp;·&nbsp; <a href="#常见问题">常见问题</a> &nbsp;·&nbsp; <a href="#开发者">开发者</a></sub>
 
 </div>
 
@@ -53,6 +53,22 @@ Median 用设备自带的 **Android System WebView** 渲染网页，因此应用
 | 主题与无障碍 | 三态主题跟随系统、深色弹窗与下载中心调色板统一；字体放大真正生效（WebView `textZoom` 跟随系统）；`reduceMotion` 下零动画；chrome 触摸目标 48 dp、焦点环与无障碍角色补齐 |
 | 首页与隐私 | 主页脚本注入转义、外观面板值直选与撤销；书签图标持久缓存，冷启不再退回占位字母；favicon 双上限 + LRU 淘汰并纳入「清除数据」 |
 | 工程与判据 | 构建脚本执行位修正（干净 clone 上 `./gradlew` / `./tools/*.sh` 不再 permission denied）；版本号单源、发版产物名固定；CI 去掉已失效的 `android-actions/setup-android` 依赖；静态检查与自测带「改坏必红」的阴性控制（判据自身也要被证明有判别力） |
+
+## 本 fork 的改动
+
+这个仓库（`xiaquwan1001/Median`）是上游 [bi-box/Median](https://github.com/bi-box/Median) 的 fork。**2.5.0 – 2.9.1 的全部代码改动已由上游合并**（[PR #52](https://github.com/bi-box/Median/pull/52)），因此 `main` 上的代码与上游一致；本 fork 只在上面**追加一个 fork 专属文档层**（本节、`AGENTS.md`、`RELEASE_CHECKLIST.md` 的 fork 发布路径、`CHANGELOG.md` 顶部的签名说明、`.gitignore` 里的 `.pi/`）。
+
+差异的可核口径（一条命令）：
+
+```bash
+git remote add upstream https://github.com/bi-box/Median.git 2>/dev/null
+git fetch upstream main 2>/dev/null
+git log --oneline upstream/main..main      # 只剩文档层提交
+```
+
+- 安装包一律由本仓库自行构建、自行签名（2.5.0 起同一把钥匙），以这里的 [Releases](https://github.com/xiaquwan1001/Median/releases) 为准；上游 Release 的包由上游维护者签发，两套签名不同，互相不能覆盖安装。
+- 后续给上游的改动按单一主题拆 PR（见 `AGENTS.md` 规则 2），不再整支 fork 一次合入。
+- 已提给上游的缺陷/建议：<https://github.com/bi-box/Median/issues/54>（切回前台被重置成启动目的地）——2.8.7 修好，已随 PR #52 进上游。
 
 ## 设计哲学
 
@@ -154,7 +170,7 @@ Median 用设备自带的 **Android System WebView** 渲染网页，因此应用
 ## 立即安装
 
 <p>
-  <a href="https://github.com/bi-box/Median/releases"><strong>⬇ 前往 Releases 下载 Median Browser（单 APK）</strong></a>
+  <a href="https://github.com/xiaquwan1001/Median/releases/tag/v2.9.1"><strong>⬇ 下载 Median Browser 2.9.1（单 APK）</strong></a>
 </p>
 
 1. 下载 `MedianBrowser-2.9.1.apk`。
@@ -168,7 +184,7 @@ Median 用设备自带的 **Android System WebView** 渲染网页，因此应用
 | 包名 | `com.xinyv.median.compat` |
 | 最低系统 | Android 8.0（API 26）；隐私窗口需 Android 9.0（API 28） |
 | 网页引擎 | 设备提供的 Android System WebView |
-| 升级 | 与既有官方发布包同签名，可覆盖安装；升级前建议先用浏览器内备份功能导出重要数据 |
+| 升级 | 与 2.5.0 – 2.9.1 的发布包同签名，可覆盖安装；从官方 2.4.0 升级需先卸载（签名不同，会清应用数据） |
 
 > [!IMPORTANT]
 > 网页兼容性与安全补丁取决于设备的 System WebView，建议保持系统和 WebView 更新。从旧版升级前，先用浏览器内的备份功能导出重要数据。
