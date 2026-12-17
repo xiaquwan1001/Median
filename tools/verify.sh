@@ -2,6 +2,8 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+# taskboard 任务指针漂移门（生成块与 board.db 现算不一致 exit 1）
+timeout -k 10 30 taskboard index --check --board median-eb5bc75e
 bash tools/static_checks.sh
 bash gradlew --no-daemon clean lintDebug lintRelease testDebugUnitTest assembleDebug assembleRelease bundleRelease assembleDebugAndroidTest "$@"
 # G-19 兜底：AGP 增量打包会把被替换的大 dex 旧字节写成「条目间空洞」（inner_gap，~544 KB），
