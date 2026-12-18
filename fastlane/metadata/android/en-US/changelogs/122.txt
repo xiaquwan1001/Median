@@ -1,0 +1,1 @@
+2.9.2 adds a download engine setting: hand new downloads to an installed external downloader such as Gopeed, 1DM or ADM. External apps receive only the link, never cookies or private-window data, and Median falls back to its built-in downloader if the app is gone.
