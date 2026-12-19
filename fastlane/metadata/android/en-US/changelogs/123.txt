@@ -1,0 +1,1 @@
+2.9.3 fixes flicker in immersive scroll chrome: taps and a resting finger no longer replay the hide animation, small jitter is ignored, and system bars toggle only when visibility really changes.
