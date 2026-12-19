@@ -1,0 +1,1 @@
+2.9.4 fixes the immersive scroll chrome transition: the page goes full-screen while the bars float with your finger, with no blank edge or page jump on lock/release; bar travel now includes the system bar insets.
