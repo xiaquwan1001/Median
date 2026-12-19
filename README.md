@@ -10,8 +10,8 @@
 广告过滤 · 本地密码库 · 用户脚本 · 离线阅读</p>
 
 <p>
-  <a href="https://github.com/xiaquwan1001/Median/releases/tag/v2.9.3">
-    <img src="https://img.shields.io/badge/Download-APK%202.9.3-2F6FEB?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="下载 Android APK 2.9.3">
+  <a href="https://github.com/xiaquwan1001/Median/releases/tag/v2.9.4">
+    <img src="https://img.shields.io/badge/Download-APK%202.9.4-2F6FEB?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="下载 Android APK 2.9.4">
   </a>
 </p>
 
@@ -43,12 +43,12 @@ Median 用设备自带的 **Android System WebView** 渲染网页，因此应用
 
 ## 近期更新
 
-2.5.0 – 2.9.3 的改动集中在六个方向（每一条都能在 `CHANGELOG.md` 里按版本查到原文）：
+2.5.0 – 2.9.4 的改动集中在六个方向（每一条都能在 `CHANGELOG.md` 里按版本查到原文）：
 
 | 方向 | 改了什么 |
 |---|---|
 | 下载中心 | 可选择外部下载器作为下载引擎（只交 URL，不共享 Cookie/隐私数据）；支持多选删除（长按进多选，逐条复用单条删除规则）；已完成记录可删文件（二次确认，三条删除路径统一）；批量删除/清理会一并摘掉遗留记录背后的系统下载任务；陈旧的 start/resume/pause/cancel 不再把记录推出终态或重发通知；下载完成有独立通知并可直接打开；「系统任务消失的活跃记录回落成已取消」抽成纯函数并配自测矩阵 |
-| 启动与 chrome | 点图标回前台不再被当成冷启动（「启动时打开」只对冷启生效）；竖屏 56 dp / 横屏 52 dp 的紧凑 chrome，底部图标占满内容区、不再浮在条中间；地址栏显示连接状态与路径、加载中给停止、编辑态有出口；页面内自建查找条；沉浸式滚动栏轻触/静止不再闪烁 |
+| 启动与 chrome | 点图标回前台不再被当成冷启动（「启动时打开」只对冷启生效）；竖屏 56 dp / 横屏 52 dp 的紧凑 chrome，底部图标占满内容区、不再浮在条中间；地址栏显示连接状态与路径、加载中给停止、编辑态有出口；页面内自建查找条；沉浸式滚动栏轻触/静止不再闪烁，拖动过渡态改为全屏悬浮且不留黑边 |
 | 弹层与设置 | 设置内搜索（拼音/英文别名）；文件夹编辑器与页面工具迁自绘 sheet、入口与命名统一；错误页「返回上一页」按 URL 判步长 |
 | 主题与无障碍 | 三态主题跟随系统、深色弹窗与下载中心调色板统一；字体放大真正生效（WebView `textZoom` 跟随系统）；`reduceMotion` 下零动画；chrome 触摸目标 48 dp、焦点环与无障碍角色补齐 |
 | 首页与隐私 | 主页脚本注入转义、外观面板值直选与撤销；书签图标持久缓存，冷启不再退回占位字母；favicon 双上限 + LRU 淘汰并纳入「清除数据」 |
@@ -56,7 +56,7 @@ Median 用设备自带的 **Android System WebView** 渲染网页，因此应用
 
 ## 本 fork 的改动
 
-这个仓库（`xiaquwan1001/Median`）是上游 [bi-box/Median](https://github.com/bi-box/Median) 的 fork。2.5.0 – 2.9.1 的全部代码改动已由上游合并（[PR #52](https://github.com/bi-box/Median/pull/52)）；2.9.2 起的 fork 发布在 `main` 上额外带上已提上游待审的单一主题提交（2.9.2 = 下载引擎选择，[PR #62](https://github.com/bi-box/Median/pull/62)；2.9.3 = 沉浸式滚动栏轻触/静止闪烁修复，[PR #66](https://github.com/bi-box/Median/pull/66)），再追加 fork 专属文档层（本节、`AGENTS.md`、`RELEASE_CHECKLIST.md` 的 fork 发布路径、`CHANGELOG.md` 顶部的签名说明、`.gitignore` 里的 `.pi/`）。
+这个仓库（`xiaquwan1001/Median`）是上游 [bi-box/Median](https://github.com/bi-box/Median) 的 fork。2.5.0 – 2.9.1 的全部代码改动已由上游合并（[PR #52](https://github.com/bi-box/Median/pull/52)）；2.9.2 起的 fork 发布在 `main` 上额外带上已提上游待审的单一主题提交（2.9.2 = 下载引擎选择，[PR #62](https://github.com/bi-box/Median/pull/62)；2.9.3–2.9.4 = 沉浸式滚动栏去抖与拖动过渡态修复，[PR #66](https://github.com/bi-box/Median/pull/66)），再追加 fork 专属文档层（本节、`AGENTS.md`、`RELEASE_CHECKLIST.md` 的 fork 发布路径、`CHANGELOG.md` 顶部的签名说明、`.gitignore` 里的 `.pi/`）。
 
 差异的可核口径（一条命令）：
 
@@ -170,21 +170,21 @@ git log --oneline upstream/main..main      # 文档层 + 待上游合并的 fork
 ## 立即安装
 
 <p>
-  <a href="https://github.com/xiaquwan1001/Median/releases/tag/v2.9.3"><strong>⬇ 下载 Median Browser 2.9.3（单 APK）</strong></a>
+  <a href="https://github.com/xiaquwan1001/Median/releases/tag/v2.9.4"><strong>⬇ 下载 Median Browser 2.9.4（单 APK）</strong></a>
 </p>
 
-1. 下载 `MedianBrowser-2.9.3.apk`。
+1. 下载 `MedianBrowser-2.9.4.apk`。
 2. 首次侧载时，按 Android 提示允许当前应用「安装未知应用」。
 3. 打开 APK，确认安装，完成后即可启动。
 
 | 项目 | 信息 |
 |---|---|
-| 版本 | 2.9.3（versionCode 123） |
-| 安装包 | `MedianBrowser-2.9.3.apk`，SHA-256 见 Release 附件的 `SHA256SUMS.txt` |
+| 版本 | 2.9.4（versionCode 124） |
+| 安装包 | `MedianBrowser-2.9.4.apk`，SHA-256 见 Release 附件的 `SHA256SUMS.txt` |
 | 包名 | `com.xinyv.median.compat` |
 | 最低系统 | Android 8.0（API 26）；隐私窗口需 Android 9.0（API 28） |
 | 网页引擎 | 设备提供的 Android System WebView |
-| 升级 | 与 2.5.0 – 2.9.3 的发布包同签名，可覆盖安装；从官方 2.4.0 升级需先卸载（签名不同，会清应用数据） |
+| 升级 | 与 2.5.0 – 2.9.4 的发布包同签名，可覆盖安装；从官方 2.4.0 升级需先卸载（签名不同，会清应用数据） |
 
 > [!IMPORTANT]
 > 网页兼容性与安全补丁取决于设备的 System WebView，建议保持系统和 WebView 更新。从旧版升级前，先用浏览器内的备份功能导出重要数据。
@@ -327,7 +327,7 @@ bash ./gradlew lintRelease testReleaseUnitTest assembleRelease
 
 需要跑完整门禁时用 `bash tools/verify.sh`（内含静态检查 + debug/release 全量任务）。
 
-Release 附件上传 `MedianBrowser-2.9.3.apk`；APK、AAB 与 R8 mapping 的 SHA-256 以 Release 附件里的 `SHA256SUMS.txt` 为准。
+Release 附件上传 `MedianBrowser-2.9.4.apk`；APK、AAB 与 R8 mapping 的 SHA-256 以 Release 附件里的 `SHA256SUMS.txt` 为准。
 
 ### 项目文档
 
